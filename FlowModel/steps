@@ -1,0 +1,9 @@
+1 work with backend
+
+2 create admin panel
+    in admin folder npm create vite@latest .
+    npm install
+3 npm instal react-router-dom
+4 main.jsx -> BrowserRouter
+5 Components\Navbar.jsx.css
+6 App.jsx mount Navbar.jsx

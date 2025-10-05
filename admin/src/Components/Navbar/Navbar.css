@@ -1,0 +1,16 @@
+:root {
+    --primary-color: #7e5143;
+    --accent-color: #ef6a6b;
+    --bg-color: #f9f0eb;
+    --body-color: #f7f3f2;
+    --text-dark: #3a251f;
+}
+
+.navbar{
+    background-color: var(--bg-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+}

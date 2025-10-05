@@ -1,0 +1,13 @@
+:root {
+    --primary-color: #7e5143;
+    --accent-color: #ef6a6b;
+    --bg-color: #f9f0eb;
+    --text-dark: #3a251f;
+}
+body, html{
+  margin: 0px;
+  font-family: "Poppins";
+  background-color: var(--bg-color);
+  height: 100vh;
+  overflow: hidden;
+}

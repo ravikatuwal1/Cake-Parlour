@@ -1,0 +1,103 @@
+Explanation of Concepts
+🔹 React (Frontend)
+
+useState → keeps track of inputs and image file.
+
+changeHandler → updates state for text/select inputs.
+
+imageHandler → saves uploaded file in image.
+
+FormData → special object to send files in HTTP requests.
+
+fetch("/upload") → uploads image first.
+
+Backend returns image URL → assign it to product.image.
+
+fetch("/addproduct") → send full product info (JSON) to backend.
+
+🔹 Express + Sequelize (Backend)
+
+express.json() → allows server to read JSON in requests.
+
+cors() → allows frontend (React) to talk to backend (Express).
+
+Sequelize:
+
+Connects to MySQL.
+
+Defines a table (Product).
+
+Syncs it automatically.
+
+Multer:
+
+Handles file uploads.
+
+Saves images into upload/images.
+
+Makes them accessible via /images/....
+
+Routes:
+
+/upload → handles file upload.
+
+/addproduct → saves product data into DB.
+
+/allproducts → fetch all saved products.
+
+/removeproduct → delete a product by id.
+
+
+
+
+
+
+
+
+-------------------------------------------------------------------------------------------------
+[React (Frontend)]                  [Express (Backend)]                    [MySQL DB]
+-------------------------------------------------------------------------------------------------
+1. User fills form:
+   - name
+   - prices
+   - category
+   - selects image
+   |
+   v
+
+2. User clicks "Add"
+   |
+   v
+   Add_Product() runs:
+   a) Create FormData with image
+   b) fetch("/upload", formData)
+   |
+   v
+                                   3. /upload route (Express)
+                                      - Multer saves image in upload/images/
+                                      - Returns JSON:
+                                        { success: true,
+                                          image_url: "http://localhost:3000/images/filename.jpg" }
+   |
+   v
+4. React receives image_url
+   - Adds it into productDetails.image
+   |
+   v
+   fetch("/addproduct", JSON.stringify(productDetails))
+   |
+   v
+                                   5. /addproduct route (Express)
+                                      - Sequelize Product.create(req.body)
+                                      - INSERT INTO products (name,image,category,new_price,old_price)
+                                      - Returns JSON { success: true, id: new_id }
+   |
+   v
+6. React gets response
+   - If success → alert("Product Added")
+   |
+   v
+                                      7. MySQL now has new row:
+                                      ------------------------------------------------
+                                      | id | name | image_url | category | prices... |
+                                      ------------------------------------------------

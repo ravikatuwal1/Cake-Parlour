@@ -1,0 +1,42 @@
+/* .admin {
+  display: flex;
+  min-height: 100vh;
+  background-color: #ffead6;
+}
+.admin-content {
+  flex: 1;
+  padding: 1rem; 
+} */
+:root {
+  --sidebar-width: 75px; /* default */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --sidebar-width: 200px;
+  }
+}
+/* Full admin layout */
+.admin-layout {
+  display: flex;
+  height: 100vh; /* full viewport height */
+  /* space for navbar if fixed */
+}
+
+/* Sidebar remains fixed height */
+.sidebar {
+  position: fixed;
+  top: 70px; /* same as navbar height */
+  left: 0;
+  height: calc(100vh - 70px);
+  overflow-y: auto; /* scrollable if content exceeds */
+}
+
+/* Main content area scrollable */
+.admin-main {
+  margin-left: var(--sidebar-width); /* width of sidebar */
+  flex: 1;
+  height: calc(100vh - 70px); /* full height minus navbar */
+  overflow-y: auto;
+  padding: 20px;
+}

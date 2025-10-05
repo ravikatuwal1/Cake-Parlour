@@ -1,0 +1,78 @@
+.sidebar {
+  width: 75px; /* small width for mobile */
+  transition: width 0.3s; /* smooth resizing */
+  background-color: var(--bg-color);
+}
+
+.sidebar .nav-link {
+  display: flex;
+  justify-content: center; /* center content horizontally */
+  align-items: center;     /* center vertically */
+  padding: 0;              /* remove extra padding that shifts icon */
+}
+
+.sidebar .nav-link.active {
+    background-color:transparent;   /* keep link background transparent */
+    color: #ef6a6b !important; /* icon color */
+    
+}
+/* Active highlight as a circle behind the icon */
+@media (min-width: 768px) {
+.sidebar .nav-link.active {
+    background-color: #ef6a6b;  /* keep link background transparent */
+    color: white !important; /* icon color */
+    
+}
+}
+
+.sidebar .icon-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;          /* same as active */
+  border-radius: 50%;
+  transition: background-color 0.3s, color 0.3s; /* smooth change on active */
+}
+
+.sidebar .nav-link.active .icon-wrapper {
+  background-color: #ef6a6b;
+  color: #fff;
+  margin: 3px;
+}
+
+
+.collapse-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  height: 40px; /* match the height of other nav-links */
+  line-height: 40px; /* vertically center text/icon */
+}
+
+.collapse-btn .icon-wrapper {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.collapse-btn.active .icon-wrapper {
+  background-color: #ef6a6b;
+  color: #fff;
+}
+
+li button{ 
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .sidebar {
+    width: 200px; /* full width on desktop */
+  }
+}

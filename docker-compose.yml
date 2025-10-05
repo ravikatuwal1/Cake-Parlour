@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: merocake-backend
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: merocake-frontend
+    ports:
+      - "3000:80"  # frontend served on localhost:3000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  admin:
+    build: ./admin
+    container_name: merocake-admin
+    ports:
+      - "5173:80"  # admin served on localhost:5173
+    depends_on:
+      - backend
+    restart: unless-stopped

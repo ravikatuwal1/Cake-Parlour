@@ -1,0 +1,5 @@
+# Node and log files in root
+node_modules
+*.log
+.env
+.DS_Store

@@ -1,0 +1,5 @@
+npm install mysql2
+npm install mongoose
+
+npm install multer : multipart/form-data, for uploading files in Node.js+Express application
+npm install cors : security for telling the browser it's safe and allowed to frontend make requests to backend.
