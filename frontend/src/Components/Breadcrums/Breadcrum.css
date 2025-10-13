@@ -1,0 +1,39 @@
+/* Mobile-first default */
+.breadcrum {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #5e5e5e;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 20px 15px; /* smaller margin on mobile */
+    text-transform: capitalize;
+    flex-wrap: wrap; /* allow wrapping on very small screens */
+}
+
+/* Tablet: ≥768px */
+@media screen and (min-width: 768px) {
+    .breadcrum {
+        gap: 7px;
+        font-size: 15px;
+        margin: 30px 50px;
+    }
+}
+
+/* Desktop: ≥1024px */
+@media screen and (min-width: 1024px) {
+    .breadcrum {
+        gap: 8px;
+        font-size: 16px;
+        margin: 40px 100px;
+    }
+}
+
+/* Large Desktop: ≥1366px */
+@media screen and (min-width: 1366px) {
+    .breadcrum {
+        gap: 8px; /* same as desktop */
+        font-size: 16px;
+        margin: 60px 170px; /* original desktop spacing */
+    }
+}

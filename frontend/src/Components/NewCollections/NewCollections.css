@@ -1,0 +1,63 @@
+/* Base styles */
+.new-collections {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 100px;
+}
+
+.new-collections h1 {
+    color: #3a251f;
+    font-size: 50px;
+    font-weight: 600;
+}
+
+.new-collections hr {
+    width: 200px;
+    height: 6px;
+    border-radius: 10px;
+    background: #252525;
+}
+
+.collections {
+    display: grid;
+    grid-template-columns: 1fr; /* mobile first: 1 item per row */
+    margin-top: 50px;
+    gap: 20px;
+    max-width: 1200px;
+    justify-content: center;  /* center the grid */
+}
+
+/* Mobile phones (≤500px) */
+@media (max-width: 500px) {
+    .new-collections {
+        height: auto;
+        padding: 20px 0;
+    }
+    .collections {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablets & large phones landscape (≥768px) → 2 items per row */
+@media (min-width: 768px) {
+    .collections {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Small laptops / tablets landscape (≥1024px) → 4 items per row */
+@media (min-width: 1024px) {
+    .collections {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Larger desktops (≥1366px) → still 4 items per row with bigger gap */
+@media (min-width: 1366px) {
+    .collections {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+}

@@ -1,0 +1,42 @@
+.item {
+  width: 100%;         /* full width inside column */
+  max-width: 280px;    /* but don’t exceed 280px */
+  margin: 0 auto;      /* center when smaller than column */
+  transition: transform 0.6s;
+  font-size: clamp(12px, 1.2vw, 18px);
+  margin-bottom: 50px;
+}
+
+.item img {
+    width: 280px;
+    height: auto;
+    display: block;
+}
+
+.item p {
+    margin: 6px 0;
+    font-size: inherit; /* inherit scaling from item */
+}
+
+.item-prices {
+    display: flex;
+    gap: 10%;
+    align-items: center;
+}
+
+.item-price-new {
+    color: #374151;
+    font-weight: 600;
+    font-size: clamp(14px, 1.1vw, 18px);
+}
+
+.item-price-old {
+    color: #8c8c8c;
+    font-weight: 500;
+    font-size: clamp(12px, 1vw, 18px);
+    text-decoration: line-through;
+}
+
+.item:hover {
+    transform: scale(1.05);
+}

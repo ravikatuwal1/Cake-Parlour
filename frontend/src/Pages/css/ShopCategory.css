@@ -1,0 +1,95 @@
+
+
+.shopcategory-banner{
+    display: block;
+    margin: 30px auto;
+    width: 95%;
+}
+
+/* Base (mobile-first: 360px–480px) */
+.shopcategory-indexSort {
+  display: flex;
+  flex-direction: row; /* keep them in same line */
+  margin: 0 10px;      
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;            /* spacing between text & sort box */
+  margin-bottom: 15px;  /* spacing below the whole bar */
+}
+
+.shopcategory-sort {
+  padding: 8px 16px;
+  border-radius: 40px;
+  border: 1px solid #888;
+  font-size: 14px;
+  margin-left: 8px;     /* extra spacing so it doesn't stick to the text */
+}
+
+.shopcategory-product{
+    height: auto;
+    width: 85%;
+}
+
+.shopcategory-indexSort p span{
+    font-weight: 600;
+}
+
+.shopcategory-products{
+    margin: 20px auto;
+    width: 100%;
+    row-gap: 40px;    
+}
+
+
+
+.shopcategory-loadmore{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 100px auto;
+    width: clamp(180px, 20%, 233px);   /* scales with screen */
+    height: clamp(50px, 6vh, 69px);    /* scales vertically */
+    font-size: clamp(14px, 2vw, 18px); /* scales text */
+    border-radius: 75px;
+    background: #3a251f;
+    color: #ECCCC1;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Tablets ≥768px */
+@media (min-width: 768px) {
+  .shopcategory-indexSort {
+    margin: 0 40px 20px;
+  }
+
+  .shopcategory-sort {
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+}
+
+/* Small laptops ≥1024px */
+@media (min-width: 1024px) {
+  .shopcategory-indexSort {
+    margin: 0 80px 25px;
+  }
+
+  .shopcategory-sort {
+    padding: 10px 22px;
+    font-size: 16px;
+  }
+
+}
+
+/* Desktops ≥1366px */
+@media (min-width: 1366px) {
+  .shopcategory-indexSort {
+    margin: 0 170px 30px; /* your original margin + bottom margin */
+  }
+
+  .shopcategory-sort {
+    padding: 10px 24px;
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,60 @@
+.relatedproducts{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+}
+
+.relatedproducts h1{
+    color: #3a251f;
+    font-size: 50px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.relatedproducts hr{
+    width: 200px;
+    height: 6px;
+    border-radius: 10px;
+    background: #252525;
+    border: none;
+}
+
+.relatedproducts-item{
+    margin-top: 40px;
+    display: grid;
+    max-width: 1200px;   /* keeps grid from being too wide */
+    justify-content: center;  /* centers the whole grid inside container */
+    grid-template-columns: 1fr; /* mobile-first default */
+    gap: 15px;
+}
+
+/* === Responsive Grid === */
+
+/* Mobile first: small phones (360px - 480px) → 1 item per row */
+.relatedproducts-item {
+  grid-template-columns: 1fr;
+}
+
+/* Tablets & large phones landscape (≥768px) → 2 items per row */
+@media (min-width: 768px) {
+  .relatedproducts-item {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Small laptops / tablets landscape (≥1024px) → 4 items per row */
+@media (min-width: 1024px) {
+  .relatedproducts-item {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Larger desktops (≥1366px) → still 4 items per row but centered */
+@media (min-width: 1366px) {
+  .relatedproducts-item {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+}
